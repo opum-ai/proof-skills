@@ -7,8 +7,9 @@ description: End-to-end formal-methods bug hunting for real codebases in any lan
 
 **This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
 one on your "Base directory for this skill" line, or, without that line, the folder of the
-SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
-the quotes: commands run from the user's project, not from this folder.
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
 
 Formal models find bugs that tests and reviewers miss because they explore *every*
 interleaving and *every* small input, not the handful someone thought of. An agent
@@ -116,7 +117,7 @@ Results go to the user as a published Artifact page, not as terminal scroll. Fol
 1. Load the `artifact-design` skill (page contract, theming, layout). Load
    `artifact-diagramming` too. Any concern with a shape (a graph, DAG, state machine, or
    protocol topology) gets a diagram with the counterexample highlighted:
-   `"<skill-dir>/scripts/graph_svg.py"` renders one from a small JSON spec.
+   `python3 "<skill-dir>/scripts/graph_svg.py"` renders one from a small JSON spec.
 2. Build one HTML page from `formal/findings.json`: verdict summary first, then one
    section per finding (property violated, minimal trace, code mapping, reproduction test,
    fix), then what was verified, the trust base, and the exact commands to re-run.
@@ -142,9 +143,9 @@ parent session can publish it.
 
 ## Toolchains
 
-Run `"<skill-dir>/scripts/doctor.sh"` to see what is installed. The tool skills carry install scripts:
-`"<skill-dir>/../tlaplus-model/scripts/setup_tla.sh"` (Java 11+, tla2tools.jar, community modules) and
-`"<skill-dir>/../lean-model/scripts/setup_lean.sh"` (elan, Lean toolchain). Ask before installing anything
+Run `bash "<skill-dir>/scripts/doctor.sh"` to see what is installed. The tool skills carry install scripts:
+`bash "<skill-dir>/../tlaplus-model/scripts/setup_tla.sh"` (Java 11+, tla2tools.jar, community modules) and
+`bash "<skill-dir>/../lean-model/scripts/setup_lean.sh"` (elan, Lean toolchain). Ask before installing anything
 system-wide; the scripts default to a project-local or user-cache location.
 
 ## Reference files

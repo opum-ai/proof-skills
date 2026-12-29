@@ -7,8 +7,9 @@ description: "Use this skill to prove or refute properties of real software in L
 
 **This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
 one on your "Base directory for this skill" line, or, without that line, the folder of the
-SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
-the quotes: commands run from the user's project, not from this folder.
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
 
 Lean gives three things at once, all from one language:
 - an **executable model** that runs as a bounded model checker and a differential-testing oracle,
@@ -24,11 +25,10 @@ the Artifact report), follow `formal-verify` and use this skill for the model.
 ## Setup
 
 ```bash
-S="<skill-dir>/scripts"
-"$S/setup_lean.sh"                             # elan (no sudo); projects pin their own toolchain
-"$S/new_project.sh" formal/<concern>/lean JobLease   # template: Explore + System + Properties
+bash "<skill-dir>/scripts/setup_lean.sh"                                # elan (no sudo); projects pin their own toolchain
+bash "<skill-dir>/scripts/new_project.sh" formal/<concern>/lean JobLease# template: Explore + System + Properties
 cd formal/<concern>/lean && lake build
-"$S/check_trust.sh" .                            # sorry/axiom/native_decide audit; --json for findings
+bash "<skill-dir>/scripts/check_trust.sh" .                             # sorry/axiom/native_decide audit; --json for findings
 ```
 
 The template has no Mathlib, only core Lean plus optional `plausible`. Software models rarely

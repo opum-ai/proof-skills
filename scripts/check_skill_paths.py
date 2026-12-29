@@ -31,6 +31,9 @@ def main() -> int:
     bad = [f"variable in {p}" for p in texts if VARIABLE.search(p.read_text())]
     bad += [f"folder sentence not exactly once in {p}" for p in skills
             if p.read_text().count("**This skill's folder.**") != 1]
+    # A list gives `r1/<skill>/SKILL.md`; that is not a path a shell can use.
+    bad += [f"no rule for short list paths in {p}" for p in skills
+            if "turned into the absolute one" not in " ".join(p.read_text().split())]
     for line in bad:
         print(line)
     return 1 if bad else 0

@@ -231,8 +231,8 @@ These are tracked in Quest (`quest task list`):
   patterns are especially welcome: a small spec or Lean file with a fix toggle and the three
   configs.
 - Keep patterns tiny, and state their bounds and results in the pattern catalog.
-- Before opening a PR, run `scripts/verify-assets.sh`, `claude plugin validate .` and
-  `lore check`.
+- Before opening a PR, run `scripts/verify-assets.sh`, `python3 scripts/check_skill_paths.py`,
+  `claude plugin validate .` and `lore check`.
 - Track work with `quest`, and write docs with `lore` (see `CLAUDE.md`).
 
 ## License

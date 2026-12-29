@@ -1,5 +1,9 @@
 # Report: publish results as an Artifact
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
+
 Every workflow ends in a report the user can read, share, and come back to. Publish it with
 the Artifact tool, built by following the `artifact-design` skill. That skill owns the page
 contract (skeleton, theming, CDN allowlist, phone width), so load it before writing HTML. Load
@@ -54,10 +58,10 @@ mechanism, label every arrow, and state one claim per figure in the caption.
 
 | Concern | Draw | How |
 |---|---|---|
-| Graphs, DAGs, schedulers, dependency or build graphs | The graph of the counterexample, with the violating edge or node highlighted and trace-step badges on the nodes | `../scripts/graph_svg.py` |
-| State machines and lifecycles | States and allowed transitions, with the illegal transition drawn and highlighted | `../scripts/graph_svg.py` (the `edges` are the transitions) |
+| Graphs, DAGs, schedulers, dependency or build graphs | The graph of the counterexample, with the violating edge or node highlighted and trace-step badges on the nodes | `python3 "<skill-dir>/scripts/graph_svg.py"` |
+| State machines and lifecycles | States and allowed transitions, with the illegal transition drawn and highlighted | `python3 "<skill-dir>/scripts/graph_svg.py"` (the `edges` are the transitions) |
 | Multi-actor races (threads, workers, handlers, services) | A sequence or lane diagram of the trace, marking the step where the property breaks | Mermaid `sequenceDiagram`, or inline SVG lanes |
-| Protocols and topologies (queues, caches, replicas) | Components and message flows, with the dropped, duplicated or reordered message marked | `../scripts/graph_svg.py` or inline SVG |
+| Protocols and topologies (queues, caches, replicas) | Components and message flows, with the dropped, duplicated or reordered message marked | `python3 "<skill-dir>/scripts/graph_svg.py"` or inline SVG |
 
 `graph_svg.py` takes a small JSON graph (`nodes`, `edges`, `highlight`, `steps`) and emits
 a self-contained `<figure><svg>`. It uses a layered layout, curves back edges and
