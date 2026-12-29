@@ -26,7 +26,7 @@ the Artifact report), follow `formal-verify` and use this skill for the model.
 
 ```bash
 bash "<skill-dir>/scripts/setup_lean.sh"                                # elan (no sudo); projects pin their own toolchain
-bash "<skill-dir>/scripts/new_project.sh" formal/<concern>/lean JobLease# template: Explore + System + Properties
+bash "<skill-dir>/scripts/new_project.sh" formal/<concern>/lean JobLease   # template: Explore + System + Properties
 cd formal/<concern>/lean && lake build
 bash "<skill-dir>/scripts/check_trust.sh" .                             # sorry/axiom/native_decide audit; --json for findings
 ```

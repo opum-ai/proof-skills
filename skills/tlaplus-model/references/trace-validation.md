@@ -23,6 +23,8 @@ TRACE=trace-ok.ndjson    bash "<skill-dir>/scripts/tlc.sh" TraceCacheAside.tla -
 TRACE=trace-drift.ndjson bash "<skill-dir>/scripts/tlc.sh" TraceCacheAside.tla --config Trace.cfg  # exit 10: rejected
 ```
 
+The two `TRACE=` lines are bash. In PowerShell, set `$env:TRACE` first and then run the `bash` command.
+
 `trace-drift.ndjson` logs a fill of value 1 after a miss that read 0. The spec says a fill
 writes what the miss read, so TLC rejects it. That is either a code bug or a spec that
 no longer matches the code. Both matter.

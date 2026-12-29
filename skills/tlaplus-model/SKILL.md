@@ -25,7 +25,7 @@ correspondence map, reproduction, fix, and report. This skill covers the modelin
 bash "<skill-dir>/scripts/setup_tla.sh" --with-jre                      # tla2tools.jar + CommunityModules (+ portable JRE if no Java)
 bash "<skill-dir>/scripts/tlc.sh" Spec.tla --sany-only                  # parse/level-check: the fast inner loop
 bash "<skill-dir>/scripts/tlc.sh" Spec.tla --config MC.cfg              # model check; writes .tlc-out/MC/{tlc.log,cex.json,trace.md}
-bash "<skill-dir>/scripts/tlc.sh" Spec.tla --config MC.cfg -- -simulate num=200000 -depth 60# random walks for big models
+bash "<skill-dir>/scripts/tlc.sh" Spec.tla --config MC.cfg -- -simulate num=200000 -depth 60   # random walks for big models
 ```
 
 `tlc.sh` runs SANY, then TLC with `-workers auto`, and saves the JSON counterexample. It also
