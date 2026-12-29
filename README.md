@@ -13,7 +13,7 @@ published as a shareable Artifact report.
 
 These skills make that approach repeatable on **any project, in any language**.
 
-**Status:** released. Owned by [Opum AI](https://github.com/opum-ai) and released under the
+Owned by [Opum AI](https://github.com/opum-ai) and released under the
 MIT license. The source is public at [opum-ai/proof-skills](https://github.com/opum-ai/proof-skills).
 
 ## What it finds
