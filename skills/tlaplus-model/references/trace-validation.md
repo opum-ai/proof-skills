@@ -1,5 +1,8 @@
 # Trace validation: replay real executions through the spec
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Write that full path in its place and keep the quotes.
+
 Model checking asks "can the *model* go wrong?" Trace validation asks "did the *code* do
 something the model forbids?" It is the strongest defense against spec drift. In the
 Specula ablation (2026, 5 systems) the full pipeline with runtime trace feedback found 62
@@ -14,9 +17,9 @@ unmodified concurrent code by solving for an event order.
 `../assets/patterns/CacheAside/TraceCacheAside.tla`, with `Trace.cfg` and two logs:
 
 ```bash
-cd assets/patterns/CacheAside
-TRACE=trace-ok.ndjson    ../../../scripts/tlc.sh TraceCacheAside.tla --config Trace.cfg  # exit 0: accepted
-TRACE=trace-drift.ndjson ../../../scripts/tlc.sh TraceCacheAside.tla --config Trace.cfg  # exit 10: rejected
+cd "<skill-dir>/assets/patterns/CacheAside"
+TRACE=trace-ok.ndjson    "<skill-dir>/scripts/tlc.sh" TraceCacheAside.tla --config Trace.cfg  # exit 0: accepted
+TRACE=trace-drift.ndjson "<skill-dir>/scripts/tlc.sh" TraceCacheAside.tla --config Trace.cfg  # exit 10: rejected
 ```
 
 `trace-drift.ndjson` logs a fill of value 1 after a miss that read 0. The spec says a fill
