@@ -1,5 +1,9 @@
 # CI guards and drift detection (W5, W6)
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
+
 A spec that runs only once rots. Two mechanisms keep it alive:
 - **CI** re-checks the model on every change.
 - **Drift detection** re-checks that the model still describes the code.
@@ -79,7 +83,8 @@ does not depend on the plugin being installed.
 
 ## Drift detection
 
-Run `scripts/correspondence_check.py formal/` (from this skill) in CI. It:
+Run `python3 "<skill-dir>/scripts/correspondence_check.py" formal/` (from this skill; for CI, copy the
+script into the repository as above). It:
 - extracts `src: path:lines` tags from `.tla`, `.qnt`, and `.lean` files and CORRESPONDENCE.md rows,
 - fails if a referenced file is missing or a line range runs past the end of the file,
 - with `--since <git-ref>`, lists mapped files changed since that ref, so the PR author must

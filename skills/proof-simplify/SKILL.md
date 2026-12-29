@@ -5,6 +5,12 @@ description: Use verified TLA+ specs and Lean proofs to simplify real code safel
 
 # proof-simplify
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
+
 A proof tells you what is *always* true of the system. Code written without that knowledge
 defends against states that cannot happen: guards that never fail, locks that protect
 nothing, retries that never fire, flags that duplicate other state. Each piece costs
@@ -106,9 +112,10 @@ missing, run `formal-verify` (W1) first:
 
 Run them:
 ```bash
-T=${CLAUDE_SKILL_DIR}/../tlaplus-model/scripts/tlc.sh
-for c in MC_current MC_cas_only MC_lock_only; do $T ${CLAUDE_SKILL_DIR}/assets/tla/CancelOrder.tla --config $c.cfg; done
-$T ${CLAUDE_SKILL_DIR}/assets/tla/CancelOrderSimple.tla --config MC_refines.cfg
+bash "<skill-dir>/../tlaplus-model/scripts/tlc.sh" "<skill-dir>/assets/tla/CancelOrder.tla" --config MC_current.cfg
+bash "<skill-dir>/../tlaplus-model/scripts/tlc.sh" "<skill-dir>/assets/tla/CancelOrder.tla" --config MC_cas_only.cfg
+bash "<skill-dir>/../tlaplus-model/scripts/tlc.sh" "<skill-dir>/assets/tla/CancelOrder.tla" --config MC_lock_only.cfg
+bash "<skill-dir>/../tlaplus-model/scripts/tlc.sh" "<skill-dir>/assets/tla/CancelOrderSimple.tla" --config MC_refines.cfg
 ```
 
 ## What not to do

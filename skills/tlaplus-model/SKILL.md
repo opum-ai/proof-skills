@@ -5,6 +5,12 @@ description: "TLA+/TLC model-checking skill. Use it whenever TLA+, PlusCal, Quin
 
 # tlaplus-model
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
+
 TLA+ describes a system as **state** plus **actions** (atomic steps). TLC explores every
 interleaving of those actions from every initial state, within the bounds you give it, and
 returns the *shortest* trace that breaks a property. That exhaustive search is what finds
@@ -16,11 +22,10 @@ correspondence map, reproduction, fix, and report. This skill covers the modelin
 ## Setup
 
 ```bash
-S=${CLAUDE_SKILL_DIR}/scripts
-$S/setup_tla.sh --with-jre        # tla2tools.jar + CommunityModules (+ portable JRE if no Java)
-$S/tlc.sh Spec.tla --sany-only    # parse/level-check: the fast inner loop
-$S/tlc.sh Spec.tla --config MC.cfg        # model check; writes .tlc-out/MC/{tlc.log,cex.json,trace.md}
-$S/tlc.sh Spec.tla --config MC.cfg -- -simulate num=200000 -depth 60   # random walks for big models
+bash "<skill-dir>/scripts/setup_tla.sh" --with-jre                      # tla2tools.jar + CommunityModules (+ portable JRE if no Java)
+bash "<skill-dir>/scripts/tlc.sh" Spec.tla --sany-only                  # parse/level-check: the fast inner loop
+bash "<skill-dir>/scripts/tlc.sh" Spec.tla --config MC.cfg              # model check; writes .tlc-out/MC/{tlc.log,cex.json,trace.md}
+bash "<skill-dir>/scripts/tlc.sh" Spec.tla --config MC.cfg -- -simulate num=200000 -depth 60   # random walks for big models
 ```
 
 `tlc.sh` runs SANY, then TLC with `-workers auto`, and saves the JSON counterexample. It also

@@ -1,5 +1,9 @@
 # Model ↔ code correspondence
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
+
 The correspondence map is the contract between the model and the code. Without it:
 - a counterexample cannot be explained in code terms,
 - a fix cannot be mirrored in the model,
@@ -51,5 +55,5 @@ In the model, tag each action with its source so the map can be rebuilt:
 - TLA+: `\* src: src/cache.py:41-48`
 - Lean: `/-- src: src/cache.py:41-48 -/` docstring on the def
 
-`../scripts/correspondence_check.py` reads these tags and reports tags whose `file` is
+`python3 "<skill-dir>/scripts/correspondence_check.py"` reads these tags and reports tags whose `file` is
 missing or whose line range falls past the end of the file (a W6 drift signal).

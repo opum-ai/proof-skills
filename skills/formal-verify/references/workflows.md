@@ -1,5 +1,9 @@
 # Workflows W1–W8
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
+
 Each workflow lists: when to use it, entry criteria, steps, exit criteria, and hand-offs.
 W1 is the backbone; the others reuse its steps by number (W1.1 … W1.8, see SKILL.md).
 
@@ -153,7 +157,7 @@ concurrently goes to TLA+ with the algorithm as one atomic action.
 **Use when** the user pastes TLC/Apalache/Quint output or a Lean counterexample and wants
 to understand it.
 
-1. Parse it (`tlaplus-model/scripts/parse_tlc_trace.py` for TLC text or JSON output).
+1. Parse it (`python3 "<skill-dir>/../tlaplus-model/scripts/parse_tlc_trace.py"` for TLC text or JSON output).
 2. For each step, show the action and the variables that *changed*. Map each action to
    code through CORRESPONDENCE.md if one exists.
 3. Tell the story in the user's domain terms ("worker A claims job 1, lease expires, worker B
