@@ -1,10 +1,13 @@
 # Setup: elan, lake, toolchains
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Write that full path in its place and keep the quotes.
+
 ## Install
 
 ```bash
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
-# or: scripts/setup_lean.sh [--elan-home DIR]
+# or: "<skill-dir>/scripts/setup_lean.sh" [--elan-home DIR]
 ```
 
 ## Project layout and commands
@@ -52,4 +55,4 @@ source of friction.
 
 Every pattern and template was checked on Lean `v4.34.0`, Lake 5.0.0, and plausible
 `v4.34.0` (September 2026). When upgrading, bump `lean-toolchain` and the plausible `rev`
-together, then run `lake update && lake build && scripts/check_trust.sh .`.
+together, then run `lake update && lake build && "<skill-dir>/scripts/check_trust.sh" .`.
